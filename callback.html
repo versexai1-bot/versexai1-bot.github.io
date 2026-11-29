@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Connected · versexai</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <h1 id="baslik">Connected</h1>
+  <p id="bilgi">Copy the whole address of this page from the address bar and paste it back to Claude.</p>
+  <p class="small">This page only shows the result of the sign-in. Nothing is stored or sent anywhere.</p>
+</main>
+<script>
+  const q = new URLSearchParams(location.search);
+  if (q.get("error")) {
+    document.getElementById("baslik").textContent = "Not connected";
+    document.getElementById("bilgi").textContent = "Error: " + q.get("error") + " " + (q.get("error_description") || "");
+  }
+</script>
+</body>
+</html>
